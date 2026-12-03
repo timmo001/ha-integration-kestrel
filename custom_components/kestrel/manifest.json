@@ -22,11 +22,11 @@
   "loggers": [
     "kestrelconnector"
   ],
-  "quality_scale": "gold",
+  "quality_scale": "platinum",
   "requirements": [
-    "kestrel-connector==0.7.5"
+    "kestrel-connector==0.7.6"
   ],
-  "version": "0.7.5",
+  "version": "0.7.6",
   "zeroconf": [
     "_kestrel._tcp.local."
   ]
