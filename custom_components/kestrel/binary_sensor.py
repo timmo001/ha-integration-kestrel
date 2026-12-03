@@ -29,6 +29,7 @@ DEVICE_CLASSES = {
     "person": BinarySensorDeviceClass.OCCUPANCY,
     "vehicle": BinarySensorDeviceClass.OCCUPANCY,
     "animal": BinarySensorDeviceClass.OCCUPANCY,
+    "alarm input": BinarySensorDeviceClass.SAFETY,
 }
 
 TRANSLATION_KEYS = {
@@ -37,6 +38,7 @@ TRANSLATION_KEYS = {
     "person": "person",
     "vehicle": "vehicle",
     "animal": "animal",
+    "alarm input": "alarm_input",
 }
 
 
@@ -78,7 +80,7 @@ async def async_setup_entry(
 
 
 class DetectionSensor(KestrelCameraEntity[KestrelCoordinator], BinarySensorEntity):
-    """Whether a camera sees something of one kind now, such as motion or a person."""
+    """Whether a camera sees something of one kind now, such as motion or a person, or its alarm input is on."""
 
     def __init__(
         self,
@@ -88,11 +90,16 @@ class DetectionSensor(KestrelCameraEntity[KestrelCoordinator], BinarySensorEntit
         kind: str,
     ) -> None:
         """Follow one kind of detection on one camera."""
-        super().__init__(coordinator, coordinator, camera, kind.lower())
+        super().__init__(coordinator, coordinator, camera, TRANSLATION_KEYS[kind])
         self._detections = detections
         self._kind = kind
         self._attr_device_class = DEVICE_CLASSES[kind]
         self._attr_translation_key = TRANSLATION_KEYS[kind]
+
+    @property
+    def available(self) -> bool:
+        """Whether the camera is there and live events are coming in."""
+        return super().available and self._detections.connected
 
     @property
     def is_on(self) -> bool | None:
