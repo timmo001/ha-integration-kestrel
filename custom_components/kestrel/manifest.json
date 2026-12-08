@@ -12,6 +12,9 @@
     "@timmo001"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
   "dependencies": [
     "http"
   ],
@@ -24,9 +27,9 @@
   ],
   "quality_scale": "platinum",
   "requirements": [
-    "kestrel-connector==0.7.24"
+    "kestrel-connector==0.7.25"
   ],
-  "version": "0.7.24",
+  "version": "0.7.25",
   "zeroconf": [
     "_kestrel._tcp.local."
   ]
