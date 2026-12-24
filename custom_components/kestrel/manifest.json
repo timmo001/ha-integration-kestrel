@@ -27,9 +27,9 @@
   ],
   "quality_scale": "platinum",
   "requirements": [
-    "kestrel-connector==0.7.59"
+    "kestrel-connector==0.7.60"
   ],
-  "version": "0.7.59",
+  "version": "0.7.60",
   "zeroconf": [
     "_kestrel._tcp.local."
   ]
